@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biografía Usuario</title>
+
+    <style>
+        :root {
+            --color-primario: #2563eb;
+            --color-secundario: #0ea5e9;
+            --color-fondo: linear-gradient(135deg, #0f172a, #1e3a8a, #38bdf8);
+
+            --color-texto: #0f172a;
+            --color-subtexto: #64748b;
+
+            --radio: 18px;
+            --sombra: 0 20px 50px rgba(0, 0, 0, 0.25);
+            --transicion: 0.25s ease;
+        }
+
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--color-fondo);
+            padding: 20px;
+        }
+
+        /* CONTENEDOR */
+        .contenedor {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        /* TARJETA */
+        .tarjeta {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+            padding: 40px 32px;
+            text-align: center;
+            animation: aparecer 0.5s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TEXTOS */
+        .titulo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--color-texto);
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            font-size: 14px;
+            color: var(--color-subtexto);
+            margin-bottom: 20px;
+        }
+
+        /* DATOS */
+        .dato {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .etiqueta {
+            font-size: 12px;
+            color: var(--color-subtexto);
+            margin-bottom: 6px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .valor {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-texto);
+        }
+
+        /* GALERÍA */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        /* IMÁGENES GENERALES */
+        .galeria img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 16px;
+            transition: var(--transicion);
+        }
+
+        /* HOVER */
+        .galeria img:hover {
+            transform: scale(1.04);
+        }
+
+        /* ÚLTIMAS DOS IMÁGENES (MEJOR VISUAL) */
+        .galeria img:nth-last-child(3),
+        .galeria img:nth-last-child(2) {
+            object-fit: contain;
+            background: #f1f5f9;
+            padding: 6px;
+        }
+
+        /* IMAGEN PRINCIPAL (PNG CENTRADA) */
+        .galeria img:last-child {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 38%;
+            height: auto;
+
+            z-index: 10;
+
+            background: transparent;
+            border: none;
+
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        /* BOTÓN */
+        .boton {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: var(--transicion);
+        }
+
+        .boton:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .tarjeta {
+                padding: 26px 20px;
+            }
+
+            .galeria img {
+                height: 120px;
+            }
+
+            .galeria img:last-child {
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+
+        <h1 class="titulo">Biografía del usuario</h1>
+        <h4 class="subtitulo">Oscar José Luis Guzmán Pineda - Fecha de nacimiento 09/24</h4>
+
+        <div class="datos">
+            <div class="dato">
+                <span class="etiqueta">Biografía</span>
+                <span class="valor" th:text="${Biografia}"></span>
+            </div>
+        </div>
+
+        <div class="galeria">
+            <img th:src="@{/imagen/Futbol.jpg}" alt="Futbol">
+            <img th:src="@{/imagen/familia.jpg}" alt="Familia">
+            <img th:src="@{/imagen/Kinal.jpg}" alt="Kinal">
+            <img th:src="@{/imagen/Informatica.jpg}" alt="Informática">
+            <img th:src="@{/imagen/Mala fama.jpg}" alt="Musica">
+            <img th:src="@{/imagen/Need For Speed.jpg}" alt="Video Juegos">
+            <img th:src="@{/imagen/yo.png}" alt="Oscar Guzmán">
+        </div>
+
+        <a class="boton" th:href="@{/home}">Ir a Home</a>
+
+    </div>
+</div>
+
+</body>
+</html>
